@@ -1,0 +1,84 @@
+/* ============================================
+   STYLES DU LOGO - MUSICFLOW (SOLIDE & NEUTRE)
+   ============================================ */
+
+.logo-container {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Icône du logo */
+.logo-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-icon {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.2s ease;
+}
+
+.logo-icon-wrapper:hover .logo-icon {
+  transform: scale(1.05);
+}
+
+/* Texte du logo */
+.logo-text-wrapper {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo-name {
+  font-size: 20px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.3px;
+}
+
+.logo-subtitle {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+/* Variantes de taille */
+.logo-container.small .logo-name {
+  font-size: 15px;
+}
+
+.logo-container.small .logo-subtitle {
+  font-size: 8px;
+}
+
+.logo-container.large .logo-name {
+  font-size: 28px;
+}
+
+.logo-container.large .logo-subtitle {
+  font-size: 11px;
+}
+
+/* Version responsive */
+@media (max-width: 768px) {
+  .logo-name {
+    font-size: 17px;
+  }
+  
+  .logo-subtitle {
+    font-size: 8px;
+  }
+}

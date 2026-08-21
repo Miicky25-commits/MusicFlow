@@ -1,0 +1,6 @@
+{
+  "name": "Lecteur de Musique",
+  "description": "Plateforme de streaming et lecture audio haute fidélité MusicFlow avec 3 styles de couleurs uniques au choix, égaliseur DSP et gestion de playlists.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

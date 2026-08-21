@@ -1,0 +1,404 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+
+/* ============================================
+   SYSTÈME DE THÈMES & COULEURS UNIQUES (SANS DÉGRADÉ)
+   3 Propositions de styles solides :
+   1. Ambre Doré (Chaud & Épuré)
+   2. Émeraude Studio (Naturel & Précis)
+   3. Indigo Nocturne (Hi-Fi & Profond)
+   ============================================ */
+
+:root,
+body[data-theme-style="amber"] {
+  --primary: #F59E0B;
+  --primary-hover: #D97706;
+  --primary-active: #B45309;
+  --primary-bg: #1F1708;
+  --primary-subtle: rgba(245, 158, 11, 0.12);
+  --primary-border: rgba(245, 158, 11, 0.25);
+  --primary-text: #FDE68A;
+  --accent-solid: #F59E0B;
+  --theme-indicator: #F59E0B;
+
+  --bg-primary: #0A0A0B;
+  --bg-secondary: #121215;
+  --bg-card: #17171C;
+  --bg-card-hover: #202026;
+  --bg-elevated: #282830;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #E4E4E7;
+  --text-muted: #A1A1AA;
+
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.5);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+body[data-theme-style="emerald"] {
+  --primary: #10B981;
+  --primary-hover: #059669;
+  --primary-active: #047857;
+  --primary-bg: #071D15;
+  --primary-subtle: rgba(16, 185, 129, 0.12);
+  --primary-border: rgba(16, 185, 129, 0.25);
+  --primary-text: #A7F3D0;
+  --accent-solid: #10B981;
+  --theme-indicator: #10B981;
+
+  --bg-primary: #080C0A;
+  --bg-secondary: #0F1613;
+  --bg-card: #141E1A;
+  --bg-card-hover: #1C2B25;
+  --bg-elevated: #24362F;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #E4E4E7;
+  --text-muted: #9CA3AF;
+}
+
+body[data-theme-style="indigo"] {
+  --primary: #6366F1;
+  --primary-hover: #4F46E5;
+  --primary-active: #4338CA;
+  --primary-bg: #11142E;
+  --primary-subtle: rgba(99, 102, 241, 0.12);
+  --primary-border: rgba(99, 102, 241, 0.25);
+  --primary-text: #C7D2FE;
+  --accent-solid: #6366F1;
+  --theme-indicator: #6366F1;
+
+  --bg-primary: #090B10;
+  --bg-secondary: #10131E;
+  --bg-card: #151928;
+  --bg-card-hover: #1E2338;
+  --bg-elevated: #282E49;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #E4E4E7;
+  --text-muted: #94A3B8;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ============================================
+   BOUTONS ET COMPOSANTS SOLIDES (SANS DÉGRADÉS)
+   ============================================ */
+
+.btn-primary-solid {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 13px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary-solid:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary-solid:active {
+  background-color: var(--primary-active);
+  transform: translateY(0);
+}
+
+/* Carte neutre unifiée */
+.card-solid {
+  background-color: var(--bg-card);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid var(--border-subtle);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-solid:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--primary-border);
+  transform: translateY(-2px);
+}
+
+/* Badges solides */
+.badge-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 700;
+  background-color: var(--primary-subtle);
+  color: var(--primary-text);
+  border: 1px solid var(--primary-border);
+}
+
+.badge-neutral {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+   SECTION ARTISTES NEUTRE
+   ============================================ */
+
+.artists-section {
+  padding: 20px 0;
+  background: var(--bg-primary);
+}
+
+/* Stats Bar */
+.stats-bar-solid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 24px;
+  padding: 20px;
+  background-color: var(--bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.stats-bar-solid .stat-item {
+  text-align: center;
+  min-width: 120px;
+}
+
+.stats-bar-solid .stat-number {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--primary);
+  display: block;
+}
+
+.stats-bar-solid .stat-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Tabs */
+.tabs-container-solid {
+  display: flex;
+  gap: 10px;
+  margin: 28px 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tab-btn-solid {
+  padding: 8px 20px;
+  border-radius: 50px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.tab-btn-solid:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--primary-border);
+  color: #FFFFFF;
+}
+
+.tab-btn-solid.active {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+
+/* Grille des artistes */
+.artists-grid-solid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.artist-card-solid {
+  background-color: var(--bg-card);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid var(--border-subtle);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.artist-card-solid:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--primary-border);
+  transform: translateY(-3px);
+}
+
+.artist-header-solid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.artist-name-solid {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 8px;
+}
+
+.artist-genre-solid {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  margin-bottom: 10px;
+}
+
+.hit-tag-solid {
+  font-size: 11px;
+  padding: 4px 10px;
+  background-color: var(--primary-subtle);
+  border-radius: 50px;
+  color: var(--primary-text);
+  border: 1px solid var(--primary-border);
+  font-weight: 600;
+}
+
+.social-link-solid {
+  padding: 4px 12px;
+  background-color: var(--bg-secondary);
+  border-radius: 50px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 12px;
+  transition: all 0.2s ease;
+  border: 1px solid var(--border-subtle);
+}
+
+.social-link-solid:hover {
+  background-color: var(--primary-subtle);
+  color: var(--primary);
+  border-color: var(--primary-border);
+}
+
+/* ============================================
+   TENDANCES SECTION
+   ============================================ */
+
+.trending-section-solid {
+  margin-top: 48px;
+  padding: 28px;
+  background-color: var(--bg-secondary);
+  border-radius: 20px;
+  border: 1px solid var(--border-subtle);
+}
+
+.trending-card-solid {
+  background-color: var(--bg-card);
+  border-radius: 14px;
+  padding: 18px;
+  border: 1px solid var(--border-subtle);
+}
+
+/* ============================================
+   MODAL ARTISTE
+   ============================================ */
+
+.artist-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.artist-modal-content {
+  background-color: var(--bg-secondary);
+  border-radius: 20px;
+  padding: 28px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--border-subtle);
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+  background-color: var(--primary-subtle);
+  color: var(--primary);
+}
+
+/* ============================================
+   SCROLLBAR PERSONNALISÉE SOLIDE
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #27272A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary);
+}
